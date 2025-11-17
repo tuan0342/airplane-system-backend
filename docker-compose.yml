@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: pg-airplane
+    environment:
+      POSTGRES_DB: airplane
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  nats:
+    image: nats:latest
+    container_name: nats-airplane
+    ports:
+      - "4222:4222"
+      - "8222:8222"
+
+  simulator-service:
+    build: ./simulator-service
+    container_name: simulator-service
+    depends_on:
+      - nats
+
+  distributor-service:
+    build: ./distributor-service
+    container_name: distributor-service
+    depends_on:
+      - nats
+      - postgres
+    ports:
+      - "8080:8080"
+
+volumes:
+  pgdata:

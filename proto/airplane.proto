@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package airplane;
+
+option go_package = "airplane-system/proto;proto";
+
+message AirplanePosition {
+  string airplane_id = 1;
+  double lat = 2;
+  double lng = 3;
+  double altitude = 4;
+  double speed = 5;
+  double heading = 6;
+  int64 timestamp = 7; // unix ms
+  bool is_show = 8;
+}
+
+message ReplayRequest {
+  int64 start_time = 1;
+  int64 end_time = 2;
+  double speed_factor = 3; // 0.5, 1, 2, 4, ...
+}
